@@ -1,9 +1,6 @@
 package com.caughtstuttering;
 
 import com.google.inject.Provides;
-import java.awt.BasicStroke;
-import java.awt.Graphics2D;
-import java.awt.RenderingHints;
 import java.awt.image.BufferedImage;
 import java.io.Writer;
 import java.nio.file.StandardCopyOption;
@@ -34,9 +31,9 @@ import net.runelite.client.plugins.PluginDescriptor;
 import net.runelite.client.plugins.PluginManager;
 import net.runelite.client.ui.ClientToolbar;
 import net.runelite.client.ui.ClientUI;
-import net.runelite.client.ui.ColorScheme;
 import net.runelite.client.ui.NavigationButton;
 import net.runelite.client.util.Filepath;
+import net.runelite.client.util.ImageUtil;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -272,16 +269,7 @@ public class CaughtStutteringPlugin extends Plugin {
         index = PluginIndex.of(pluginManager);
     }
 
-    /** A frame-time line that runs flat and then spikes. */
     static BufferedImage icon() {
-        BufferedImage image = new BufferedImage(16, 16, BufferedImage.TYPE_INT_ARGB);
-        Graphics2D g = image.createGraphics();
-        g.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
-        g.setRenderingHint(RenderingHints.KEY_STROKE_CONTROL, RenderingHints.VALUE_STROKE_PURE);
-        g.setStroke(new BasicStroke(1.7f, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
-        g.setColor(ColorScheme.BRAND_ORANGE);
-        g.drawPolyline(new int[] {1, 4, 6, 9, 11, 12, 15}, new int[] {10, 10, 2, 14, 7, 10, 10}, 7);
-        g.dispose();
-        return image;
+        return ImageUtil.loadImageResource(CaughtStutteringPlugin.class, "panel_icon.png");
     }
 }
