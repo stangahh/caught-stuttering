@@ -140,4 +140,9 @@ public class CaughtStutteringTest {
         // of 66 ms over 11 samples, A has 6 and B has 12
         assertEquals(java.util.Set.of("B"), Attribution.shares(samples, 66).keySet());
     }
+
+    @Test
+    public void sidebarIconLoads() {
+        assertEquals(16, CaughtStutteringPlugin.icon().getWidth());
+    }
 }
